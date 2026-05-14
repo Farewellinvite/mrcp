@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma Erudites | Farewell 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #050505;
+            --soft-white: #e0e0e0;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--dark);
+            color: var(--soft-white);
+            font-family: 'Inter', sans-serif;
+            height: 100vh; width: 100vw;
+            overflow: hidden; 
+        }
+
+        .stage {
+            position: absolute; inset: 0;
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 40px; text-align: center;
+            opacity: 0; transition: opacity 0.8s ease-in-out;
+            box-sizing: border-box;
+        }
+        .active { display: flex; opacity: 1; }
+
+        /* Intro */
+        .msg-container { max-width: 800px; padding: 20px; }
+        .semicolon-symbol { font-size: 5rem; color: var(--gold); margin-bottom: 10px; line-height: 1; }
+
+        /* Quiz Grid */
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 800px; width: 100%; }
+        .card { aspect-ratio: 1/1; background: #111; border: 1px solid #222; overflow: hidden; cursor: pointer; }
+        .card img { width: 100%; height: 100%; object-fit: cover; filter: blur(40px) grayscale(1); transition: 1.5s; }
+        .card.unlocked img { filter: blur(0) grayscale(0); }
+
+        /* Polaroid Gallery Stage */
+        #stageGallery { background: black; position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+        
+        .polaroid {
+            position: absolute;
+            background: white;
+            padding: 10px 10px 15px 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            width: 180px; /* Slightly larger for better visibility */
+            opacity: 0;
+            border: 1px solid #ddd;
+            color: #333;
+            left: 50%; top: 50%;
+            transform-origin: center;
+        }
+        .polaroid img { width: 100%; height: 150px; object-fit: cover; margin-bottom: 8px; }
+        .polaroid p { margin: 0; font-size: 0.8rem; font-family: 'Playfair Display', serif; font-style: italic; }
+
+        /* 4-Directional Explosion Animations */
+        @keyframes to-top-left {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(-45vw, -35vh) rotate(-12deg); opacity: 1; }
+        }
+        @keyframes to-top-right {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(15vw, -35vh) rotate(12deg); opacity: 1; }
+        }
+        @keyframes to-bottom-left {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(-45vw, 10vh) rotate(-8deg); opacity: 1; }
+        }
+        @keyframes to-bottom-right {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(15vw, 10vh) rotate(8deg); opacity: 1; }
+        }
+        @keyframes to-center {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1.4); opacity: 1; }
+        }
+
+        /* Video Stage */
+        .video-wrapper { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; background: black; }
+        video { width: 100vw; max-height: 85vh; object-fit: contain; }
+
+        /* Invite Card */
+        .invite-card { max-width: 600px; width: 90%; border: 1px solid rgba(197, 160, 89, 0.3); padding: 30px; background: rgba(255,255,255,0.03); margin: auto; }
+        .btn { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 12px 30px; cursor: pointer; margin-top: 20px; text-transform: uppercase; transition: 0.3s; letter-spacing: 1px; }
+        
+        #popup { position: fixed; inset: 0; background: rgba(0,0,0,0.95); display: none; justify-content: center; align-items: center; z-index: 100; }
+        .popup-box { background: #0a0a0a; padding: 30px; border: 1px solid var(--gold); width: 85%; max-width: 350px; }
+        input { background: transparent; border: none; border-bottom: 1px solid var(--gold); color: white; width: 100%; padding: 10px; margin: 20px 0; text-align: center; outline: none; }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop><source src="aarojulu.mp3" type="audio/mpeg"></audio>
+
+<div class="stage active" id="stage1">
+    <div class="msg-container">
+        <div class="semicolon-symbol">;</div>
+        <div style="font-family: 'Playfair Display'; font-style: italic; font-size: 1.4rem; line-height: 1.6; margin-bottom: 25px;">
+            "A semicolon is used when an author could’ve chosen to end their sentence, but chose not to. 
+            The author is you and the sentence is your life. Your time at Maharajah's College of Pharmacy 
+            is not a final stop—it is the pause before the most beautiful part of your story begins."
+        </div>
+        <div style="color: var(--gold); letter-spacing: 1px;">— Yours loving, Pharma Sapients</div>
+        <button class="btn" onclick="showStage(2)">Unlock the Invite</button>
+    </div>
+</div>
+
+<div class="stage" id="stage2">
+    <h2 style="color:var(--gold); font-family: 'Playfair Display'; margin-bottom: 25px;">PHARMA ERUDITES</h2>
+    <div class="grid">
+        <div class="card" id="card0" onclick="openTease(0)"><img src="Image 1.jpg"></div>
+        <div class="card" id="card1" onclick="openTease(1)"><img src="Image 2.jpg"></div>
+        <div class="card" id="card2" onclick="openTease(2)"><img src="Image 3.jpg"></div>
+    </div>
+</div>
+
+<div class="stage" id="stageGallery">
+    <div class="polaroid" style="animation: to-top-left 2s forwards 0s;"><img src="Image 1.jpg"></div>
+    <div class="polaroid" style="animation: to-top-right 2s forwards 0.5s;"><img src="Image 2.jpg"></div>
+    <div class="polaroid" style="animation: to-bottom-left 2s forwards 1s;"><img src="Image 4.jpg"></div>
+    <div class="polaroid" style="animation: to-bottom-right 2s forwards 1.5s;"><img src="Image 5.jpg"></div>
+    <div class="polaroid" style="animation: to-center 2.5s forwards 2.5s;"><img src="Image 3.jpg"><p>Bond of Erudites.</p></div>
+    <h3 style="position: absolute; bottom: 30px; width: 100%; font-family: 'Playfair Display'; color: var(--gold); text-align: center;">Frames of our Journey...</h3>
+</div>
+
+<div class="stage" id="stage3">
+    <div class="video-wrapper">
+        <video id="farewellVid" playsinline></video>
+        <button class="btn" style="position:absolute; bottom:20px; font-size:0.7rem;" onclick="skipToInvite()">Skip to Invite</button>
+    </div>
+</div>
+
+<div class="stage" id="stage4">
+    <div class="invite-card">
+        <h1 style="color: var(--gold); font-family: 'Playfair Display'; margin-bottom: 15px;">OFFICIAL INVITATION</h1>
+        <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px;">
+            We, the <strong>Pharma Sapients</strong>, cordially invite you, our dear <strong>Pharma Erudites</strong>, 
+            to join us as we celebrate the legacy you leave behind.Let's gather one last time to take a pause, to celebrate together before you enter the busy real world
+        </p>
+        <p style="color: var(--gold); font-style: italic; margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 15px;">
+            "Let's gather one last time to turn these memories into a lasting promise."
+        </p>
+        <div style="color: white;">
+            <p><strong>DATE:</strong> 14th May 2026</p>
+            <p><strong>TIME:</strong> 10:00 AM Onwards</p>
+            <p><strong>VENUE:</strong> Maharajah's College Of Pharmacy Auditorium</p>
+        </div>
+        <div style="font-size: 4rem; color: var(--gold); margin-top: 10px;">;</div>
+    </div>
+</div>
+
+<div id="popup">
+    <div class="popup-box">
+        <h3 id="q-text" style="color: var(--gold);"></h3>
+        <input type="text" id="ans-input" autocomplete="off" placeholder="Answer here...">
+        <button class="btn" style="width: 100%;" onclick="verifyAns()">UNLOCK</button>
+    </div>
+</div>
+
+<script>
+    const music = document.getElementById('bgMusic');
+    const video = document.getElementById('farewellVid');
+    const videoList = ["Video2.mp4", "Video3.mp4", "Video4.mp4", "Video7.mp4"];
+    let currentVidIdx = 0;
+
+    const questions = [
+        { q: "The best bunking spot of our college?(Hint: Mam ee period ki attendance chepeyandi)", a: "Faculty cabin" },
+        { q: "One thing of college life you would never forget?", a: "Friends" },
+        { q: "The most hated thing of college life?(Hint: Idi maintain cheyadaniki enno kastalu)", a: "Attendance" }
+    ];
+
+    let activeIdx = -1, unlocked = 0;
+
+    function showStage(num) {
+        document.querySelectorAll('.stage').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
+        let target = (num === 2.5) ? document.getElementById('stageGallery') : document.getElementById('stage' + num);
+        target.style.display = 'flex';
+        setTimeout(() => target.classList.add('active'), 50);
+
+        if(num === 2.5) { music.play(); music.volume = 1; }
+    }
+
+    function openTease(idx) {
+        activeIdx = idx;
+        document.getElementById('q-text').innerText = questions[idx].q;
+        document.getElementById('popup').style.display = 'flex';
+        document.getElementById('ans-input').focus();
+    }
+
+    function verifyAns() {
+        const val = document.getElementById('ans-input').value.toLowerCase();
+        if(val.includes(questions[activeIdx].a.toLowerCase())) {
+            document.getElementById('card' + activeIdx).classList.add('unlocked');
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('ans-input').value = "";
+            unlocked++;
+            if(unlocked === 3) {
+                setTimeout(() => { showStage(2.5); setTimeout(() => { showStage(3); startVideos(); }, 9500); }, 1000);
+            }
+        } else { alert("Try again, Erudite!"); }
+    }
+
+    function startVideos() { playNext(); }
+    function playNext() {
+        if (currentVidIdx < videoList.length) {
+            video.src = videoList[currentVidIdx];
+            video.muted = true; video.play();
+            currentVidIdx++;
+            video.onended = playNext;
+        } else { stopMusicAndInvite(); }
+    }
+
+    function skipToInvite() { video.pause(); stopMusicAndInvite(); }
+
+    function stopMusicAndInvite() {
+        music.pause();
+        music.currentTime = 0; 
+        showStage(4);
+    }
+</script>
+</body>
+</html>
